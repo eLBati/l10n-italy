@@ -36,8 +36,8 @@ Italy - E-invoicing - Testo Unico IVA references
 
 From 1 January 2027 the VAT provisions of the D.P.R. 633/1972, the D.L.
 331/1993 and the D.L. 41/1995 are replaced by the Testo Unico IVA
-(D.Lgs. 19 January 2026, n. 10), so the normative reference printed on
-the invoices changes too.
+(D.Lgs. 19 January 2026, n. 10), so the normative reference of the
+electronic invoices changes too.
 
 This module moves the law reference of the Italian taxes to the Testo
 Unico IVA (``RiferimentoNormativo`` of the electronic invoice): the
@@ -70,9 +70,8 @@ the Odoo core, which the OCA ``l10n_it_fatturapa`` modules exclude.
 
 Once 2026 is closed the module is no longer needed for the tax
 references of the documents from 2027, because the tax data is already
-the standard one; keep it installed while documents dated up to 2026 can
-still be regenerated or reprinted, and for the notes of the fiscal
-positions, which are translated when the PDF is printed.
+the standard one; keep it installed while the electronic invoices of
+documents dated up to 2026 can still be generated.
 
 The wording follows the document date and not the tax alone, because in
 the first days of 2027 invoices dated 31/12/2026 can still be issued and
@@ -80,16 +79,17 @@ received, and a credit note issued in 2027 for a 2026 invoice must cite
 the previous decree.
 
 The module does not change the aliquots, the ``Natura`` codes, the VAT
-reports or the existing amounts: it rewrites the law reference of the
-taxes and keeps the previous wording in the *Law reference until 2026*
-field. Nothing has to be migrated and no tax has to be duplicated.
+reports, the printed invoice (PDF) or the existing amounts: it rewrites
+the law reference of the taxes and keeps the previous wording in the
+*Law reference until 2026* field. Nothing has to be migrated and no tax
+has to be duplicated.
 
 **Italiano**
 
 Dal 1° gennaio 2027 le disposizioni IVA del D.P.R. 633/1972, del D.L.
 331/1993 e del D.L. 41/1995 sono sostituite dal Testo Unico IVA (D.Lgs.
 19 gennaio 2026, n. 10): cambia quindi anche il riferimento normativo
-riportato in fattura.
+della fattura elettronica.
 
 Questo modulo sposta il riferimento normativo delle imposte italiane sul
 Testo Unico IVA (elemento ``RiferimentoNormativo`` della fattura
@@ -125,9 +125,8 @@ del core Odoo, che i moduli OCA ``l10n_it_fatturapa`` escludono.
 
 Chiuso il 2026, il modulo non serve più per i riferimenti delle imposte
 dei documenti dal 2027, perché i dati delle imposte sono già quelli
-standard; va mantenuto installato finché si possono rigenerare o
-ristampare documenti datati fino al 2026, e per le note delle posizioni
-fiscali, che vengono tradotte al momento della stampa del PDF.
+standard; va mantenuto installato finché si possono generare le fatture
+elettroniche di documenti datati fino al 2026.
 
 La dicitura segue la data del documento e non la sola imposta, perché
 nei primi giorni del 2027 si possono ancora emettere e ricevere fatture
@@ -135,9 +134,10 @@ datate 31/12/2026 e una nota di credito emessa nel 2027 per una fattura
 del 2026 deve citare il decreto precedente.
 
 Il modulo non modifica le aliquote, i codici ``Natura``, le liquidazioni
-IVA o gli importi esistenti: riscrive il riferimento normativo delle
-imposte e conserva la dicitura precedente nel campo *Law reference until
-2026*. Non serve alcuna migrazione e non serve duplicare le imposte.
+IVA, la fattura stampata (PDF) o gli importi esistenti: riscrive il
+riferimento normativo delle imposte e conserva la dicitura precedente
+nel campo *Law reference until 2026*. Non serve alcuna migrazione e non
+serve duplicare le imposte.
 
 **Table of contents**
 
@@ -192,15 +192,10 @@ To move the date from which the new references apply, override
 ``_l10n_it_tu_iva_start_date``; to update other wordings, extend
 ``_l10n_it_tu_iva_get_tu_iva_reference``.
 
-The citations of the notes of the Italian fiscal positions are
-translated too (``TU_IVA_NOTE_REFERENCES``), when the PDF is printed: a
-note edited by the user, or translated into a language whose wording
-this module does not ship, is printed as it is. The note is replaced in
-``account.report_invoice_document``, after the Italian localization when
-it is installed, so the module does not depend on ``l10n_it``. The notes
-are translated data shipped by the Italian localization, so they are not
-updated in the database and this part of the module is still needed
-after 2026.
+The notes of the fiscal positions, printed on the invoice, are not
+changed: the ones shipped by the Italian localization (e.g. the
+intra-Community one) cite the D.P.R. 633/1972, so update their text for
+the documents dated from 2027.
 
 **Italiano**
 
@@ -251,15 +246,10 @@ Per spostare la data a partire dalla quale si applicano i nuovi
 riferimenti sovrascrivere ``_l10n_it_tu_iva_start_date``; per aggiornare
 altre diciture estendere ``_l10n_it_tu_iva_get_tu_iva_reference``.
 
-Vengono tradotti anche i riferimenti delle note delle posizioni fiscali
-italiane (``TU_IVA_NOTE_REFERENCES``), al momento della stampa del PDF:
-una nota modificata dall'utente, o tradotta in una lingua di cui il
-modulo non fornisce la dicitura, viene stampata invariata. La nota viene
-sostituita in ``account.report_invoice_document``, dopo la
-localizzazione italiana quando è installata, quindi il modulo non
-dipende da ``l10n_it``. Le note sono dati tradotti forniti dalla
-localizzazione italiana, quindi non vengono aggiornate nel database e
-questa parte del modulo serve ancora dopo il 2026.
+Le note delle posizioni fiscali, stampate in fattura, non vengono
+modificate: quelle fornite dalla localizzazione italiana (ad es. quella
+intracomunitaria) citano il D.P.R. 633/1972, quindi il loro testo va
+aggiornato per i documenti datati dal 2027.
 
 Usage
 =====
@@ -270,26 +260,23 @@ Install the module and issue the invoices as usual: the reference
 written in the ``RiferimentoNormativo`` element of the electronic
 invoice is chosen by the date of the document.
 
-- an invoice dated up to 31/12/2026 cites the reference kept in the *Law
-  reference until 2026* field of the tax, so the D.P.R. 633/1972, even
-  when it is issued in 2027;
-- an invoice dated from 01/01/2027 cites the law reference of the tax,
-  which now cites the Testo Unico IVA; the note of the fiscal position
-  printed on the PDF of the invoice is translated too (e.g. art. 64,
-  comma 2, instead of art. 17, comma 2, of the D.P.R. 633/1972). The PDF
-  does not print the law reference of the taxes in this version: the
-  reference is written in the electronic invoice only;
-- a credit note cites the reference of the invoice it corrects: a credit
-  note dated 2027 for a 2026 invoice still cites the D.P.R. 633/1972. A
-  credit note created without the link to the corrected invoice cannot
-  know it, and uses its own date;
-- a tax created by the user cites the law reference set on it from 2027:
-  fill the *Law reference until 2026* field too if the tax is used on
-  documents dated up to 2026.
+-  an invoice dated up to 31/12/2026 cites the reference kept in the
+   *Law reference until 2026* field of the tax, so the D.P.R. 633/1972,
+   even when it is issued in 2027;
+-  an invoice dated from 01/01/2027 cites the law reference of the tax,
+   which now cites the Testo Unico IVA;
+-  a credit note cites the reference of the invoice it corrects: a
+   credit note dated 2027 for a 2026 invoice still cites the D.P.R.
+   633/1972. A credit note created without the link to the corrected
+   invoice cannot know it, and uses its own date;
+-  a tax created by the user cites the law reference set on it from
+   2027: fill the *Law reference until 2026* field too if the tax is
+   used on documents dated up to 2026.
 
 The ``Natura`` codes, the aliquots and the amounts are not changed, so
-the SdI accepts the documents in the same way; only the wording of the
-``RiferimentoNormativo`` element and of the printed legal notes changes.
+the SdI accepts the documents in the same way: only the wording of the
+``RiferimentoNormativo`` element changes. The printed invoice (PDF) is
+not changed.
 
 **Italiano**
 
@@ -297,27 +284,23 @@ Installare il modulo ed emettere le fatture come sempre: il riferimento
 scritto nell'elemento ``RiferimentoNormativo`` della fattura elettronica
 viene scelto in base alla data del documento.
 
-- una fattura datata fino al 31/12/2026 cita il riferimento conservato
-  nel campo *Law reference until 2026* dell'imposta, quindi il D.P.R.
-  633/1972, anche se emessa nel 2027;
-- una fattura datata dal 01/01/2027 cita il riferimento normativo
-  dell'imposta, che ora cita il Testo Unico IVA; anche la nota della
-  posizione fiscale stampata sul PDF della fattura viene tradotta (ad
-  es. art. 64, comma 2, invece di art. 17, comma 2, del D.P.R.
-  633/1972). In questa versione il PDF non stampa il riferimento
-  normativo delle imposte: il riferimento è scritto solo nella fattura
-  elettronica;
-- una nota di credito cita il riferimento della fattura che rettifica:
-  una nota di credito datata 2027 per una fattura del 2026 cita ancora
-  il D.P.R. 633/1972. Una nota di credito creata senza il collegamento
-  alla fattura rettificata non può saperlo, e usa la propria data;
-- un'imposta creata dall'utente cita dal 2027 il riferimento normativo
-  impostato su di essa: compilare anche il campo *Law reference until
-  2026* se l'imposta viene usata su documenti datati fino al 2026.
+-  una fattura datata fino al 31/12/2026 cita il riferimento conservato
+   nel campo *Law reference until 2026* dell'imposta, quindi il D.P.R.
+   633/1972, anche se emessa nel 2027;
+-  una fattura datata dal 01/01/2027 cita il riferimento normativo
+   dell'imposta, che ora cita il Testo Unico IVA;
+-  una nota di credito cita il riferimento della fattura che rettifica:
+   una nota di credito datata 2027 per una fattura del 2026 cita ancora
+   il D.P.R. 633/1972. Una nota di credito creata senza il collegamento
+   alla fattura rettificata non può saperlo, e usa la propria data;
+-  un'imposta creata dall'utente cita dal 2027 il riferimento normativo
+   impostato su di essa: compilare anche il campo *Law reference until
+   2026* se l'imposta viene usata su documenti datati fino al 2026.
 
 I codici ``Natura``, le aliquote e gli importi non cambiano, quindi il
 SdI accetta i documenti allo stesso modo: cambia solo la dicitura
-dell'elemento ``RiferimentoNormativo`` e delle note legali stampate.
+dell'elemento ``RiferimentoNormativo``. La fattura stampata (PDF) non
+viene modificata.
 
 Bug Tracker
 ===========
@@ -335,7 +318,7 @@ Credits
 Contributors
 ------------
 
-- Odoo Community Association (OCA)
+-  Odoo Community Association (OCA)
 
 Maintainers
 -----------

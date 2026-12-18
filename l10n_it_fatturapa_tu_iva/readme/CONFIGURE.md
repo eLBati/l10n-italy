@@ -40,14 +40,10 @@ To move the date from which the new references apply, override
 `_l10n_it_tu_iva_start_date`; to update other wordings, extend
 `_l10n_it_tu_iva_get_tu_iva_reference`.
 
-The citations of the notes of the Italian fiscal positions are translated too
-(`TU_IVA_NOTE_REFERENCES`), when the PDF is printed: a note edited by the user,
-or translated into a language whose wording this module does not ship, is
-printed as it is. The note is replaced in `account.report_invoice_document`,
-after the Italian localization when it is installed, so the module does not
-depend on `l10n_it`. The notes are translated data shipped by the Italian
-localization, so they are not updated in the database and this part of the
-module is still needed after 2026.
+The notes of the fiscal positions, printed on the invoice, are not changed:
+the ones shipped by the Italian localization (e.g. the intra-Community one)
+cite the D.P.R. 633/1972, so update their text for the documents dated from
+2027.
 
 **Italiano**
 
@@ -93,11 +89,7 @@ Per spostare la data a partire dalla quale si applicano i nuovi riferimenti
 sovrascrivere `_l10n_it_tu_iva_start_date`; per aggiornare altre diciture
 estendere `_l10n_it_tu_iva_get_tu_iva_reference`.
 
-Vengono tradotti anche i riferimenti delle note delle posizioni fiscali
-italiane (`TU_IVA_NOTE_REFERENCES`), al momento della stampa del PDF: una nota
-modificata dall'utente, o tradotta in una lingua di cui il modulo non fornisce
-la dicitura, viene stampata invariata. La nota viene sostituita in
-`account.report_invoice_document`, dopo la localizzazione italiana quando è
-installata, quindi il modulo non dipende da `l10n_it`. Le note sono dati
-tradotti forniti dalla localizzazione italiana, quindi non vengono aggiornate
-nel database e questa parte del modulo serve ancora dopo il 2026.
+Le note delle posizioni fiscali, stampate in fattura, non vengono modificate:
+quelle fornite dalla localizzazione italiana (ad es. quella intracomunitaria)
+citano il D.P.R. 633/1972, quindi il loro testo va aggiornato per i documenti
+datati dal 2027.
