@@ -2,7 +2,7 @@
 
 From 1 January 2027 the VAT provisions of the D.P.R. 633/1972, the D.L. 331/1993
 and the D.L. 41/1995 are replaced by the Testo Unico IVA (D.Lgs. 19 January
-2026, n. 10), so the normative reference printed on the invoices changes too.
+2026, n. 10), so the normative reference of the electronic invoices changes too.
 
 This module moves the law reference of the Italian taxes to the Testo Unico IVA
 (`RiferimentoNormativo` of the electronic invoice): the article is chosen by
@@ -32,25 +32,24 @@ does not depend on the e-invoicing of the Odoo core, which the OCA
 
 Once 2026 is closed the module is no longer needed for the tax references of the
 documents from 2027, because the tax data is already the standard one; keep it
-installed while documents dated up to 2026 can still be regenerated or
-reprinted, and for the notes of the fiscal positions, which are translated when
-the PDF is printed.
+installed while the electronic invoices of documents dated up to 2026 can still
+be generated.
 
 The wording follows the document date and not the tax alone, because in the
 first days of 2027 invoices dated 31/12/2026 can still be issued and received,
 and a credit note issued in 2027 for a 2026 invoice must cite the previous
 decree.
 
-The module does not change the aliquots, the `Natura` codes, the VAT reports or
-the existing amounts: it rewrites the law reference of the taxes and keeps the
-previous wording in the *Law reference until 2026* field. Nothing has to be
-migrated and no tax has to be duplicated.
+The module does not change the aliquots, the `Natura` codes, the VAT reports,
+the printed invoice (PDF) or the existing amounts: it rewrites the law
+reference of the taxes and keeps the previous wording in the *Law reference
+until 2026* field. Nothing has to be migrated and no tax has to be duplicated.
 
 **Italiano**
 
 Dal 1° gennaio 2027 le disposizioni IVA del D.P.R. 633/1972, del D.L. 331/1993 e
 del D.L. 41/1995 sono sostituite dal Testo Unico IVA (D.Lgs. 19 gennaio 2026,
-n. 10): cambia quindi anche il riferimento normativo riportato in fattura.
+n. 10): cambia quindi anche il riferimento normativo della fattura elettronica.
 
 Questo modulo sposta il riferimento normativo delle imposte italiane sul Testo
 Unico IVA (elemento `RiferimentoNormativo` della fattura elettronica):
@@ -82,16 +81,16 @@ dipende dalla fatturazione elettronica del core Odoo, che i moduli OCA
 
 Chiuso il 2026, il modulo non serve più per i riferimenti delle imposte dei
 documenti dal 2027, perché i dati delle imposte sono già quelli standard; va
-mantenuto installato finché si possono rigenerare o ristampare documenti datati
-fino al 2026, e per le note delle posizioni fiscali, che vengono tradotte al
-momento della stampa del PDF.
+mantenuto installato finché si possono generare le fatture elettroniche di
+documenti datati fino al 2026.
 
 La dicitura segue la data del documento e non la sola imposta, perché nei primi
 giorni del 2027 si possono ancora emettere e ricevere fatture datate 31/12/2026
 e una nota di credito emessa nel 2027 per una fattura del 2026 deve citare il
 decreto precedente.
 
-Il modulo non modifica le aliquote, i codici `Natura`, le liquidazioni IVA o gli
-importi esistenti: riscrive il riferimento normativo delle imposte e conserva
-la dicitura precedente nel campo *Law reference until 2026*. Non serve alcuna
-migrazione e non serve duplicare le imposte.
+Il modulo non modifica le aliquote, i codici `Natura`, le liquidazioni IVA, la
+fattura stampata (PDF) o gli importi esistenti: riscrive il riferimento
+normativo delle imposte e conserva la dicitura precedente nel campo *Law
+reference until 2026*. Non serve alcuna migrazione e non serve duplicare le
+imposte.

@@ -88,15 +88,6 @@ class TestTuIvaReference(FatturaPACommon):
             tax_data.get("RiferimentoNormativo", False) for tax_data in taxes.values()
         ]
 
-    def _get_invoice_html(self, invoice):
-        """Return the HTML of the printed invoice."""
-        content = self.env["ir.actions.report"]._render_qweb_html(
-            "account.account_invoices", invoice.ids
-        )[0]
-        if isinstance(content, bytes):
-            content = content.decode()
-        return content
-
     def test_post_init_hook(self):
         """The installation updates the existing taxes, archived ones too."""
         tax = self._create_tax()
@@ -180,28 +171,3 @@ class TestTuIvaReference(FatturaPACommon):
         self.env["account.tax"]._l10n_it_tu_iva_update_law_references(tax)
         invoice = self._create_invoice(date(2026, 12, 31), tax)
         self.assertEqual(self._get_references(invoice), [NEW_N1_REFERENCE])
-
-    def test_printed_fiscal_position_note(self):
-        """The printed invoice cites the decree of the document date."""
-        fiscal_position = self.env["account.fiscal.position"].create(
-            {
-                "name": "Intra",
-                "note": "Fattura emessa ai sensi dell’art. 17, comma 2 del DPR "
-                "26/10/1972 n. 633, l’applicazione dell’IVA è a carico del "
-                "destinatario.",
-            }
-        )
-        invoice = self._create_invoice(
-            date(2026, 12, 31),
-            self.tax_n1,
-            fiscal_position_id=fiscal_position.id,
-        )
-        self.assertIn("art. 17, comma 2", invoice.l10n_it_tu_iva_note)
-        invoice = self._create_invoice(
-            date(2027, 1, 15),
-            self.tax_n1,
-            fiscal_position_id=fiscal_position.id,
-        )
-        html = self._get_invoice_html(invoice)
-        self.assertIn("art. 64, comma 2, del D.Lgs. 10/2026", html)
-        self.assertNotIn("art. 17, comma 2", html)

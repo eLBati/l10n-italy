@@ -16,7 +16,6 @@
     ],
     "data": [
         "views/account_tax_views.xml",
-        "views/report_invoice_document.xml",
     ],
     "post_init_hook": "post_init_hook",
     "installable": True,

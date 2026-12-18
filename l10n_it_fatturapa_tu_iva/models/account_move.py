@@ -3,53 +3,15 @@
 
 from datetime import date
 
-from odoo import api, fields, models
+from odoo import api, models
 
 #: First date whose documents must cite the Testo Unico IVA
 #: (D.Lgs. 19 January 2026, n. 10), in force from 1 January 2027.
 TU_IVA_START_DATE = date(2027, 1, 1)
 
-#: Citations of the notes of the Italian fiscal positions, whose text is
-#: printed on the invoice, and the Testo Unico IVA citation replacing them.
-#: Only the citations shipped by the Italian localization are matched: a note
-#: edited by the user, or whose Testo Unico IVA article is not mapped here
-#: (split payment, construction), is printed as it is.
-TU_IVA_NOTE_REFERENCES = {
-    # Fiscal position "intra" (art. 17, c. 2, D.P.R. 633/1972 -> art. 64, c. 2)
-    "art. 17, comma 2 del DPR 26/10/1972 n. 633": (
-        "art. 64, comma 2, del D.Lgs. 10/2026"
-    ),
-}
-
 
 class AccountMove(models.Model):
     _inherit = "account.move"
-
-    # Note of the fiscal position as printed on the invoice, citing the Testo
-    # Unico IVA from 2027. An HTML field as the fiscal position note it is
-    # computed from, which is already sanitized, so the printed note keeps its
-    # formatting.
-    l10n_it_tu_iva_note = fields.Html(
-        compute="_compute_l10n_it_tu_iva_note",
-        string="TU IVA note",
-        sanitize=False,
-    )
-
-    @api.depends(
-        "fiscal_position_id.note",
-        "invoice_date",
-        "date",
-        "reversed_entry_id.invoice_date",
-        "company_id.account_fiscal_country_id",
-    )
-    @api.depends_context("lang")
-    def _compute_l10n_it_tu_iva_note(self):
-        for move in self:
-            note = move.fiscal_position_id.note
-            if note and move._l10n_it_tu_iva_applies():
-                for legacy, reference in TU_IVA_NOTE_REFERENCES.items():
-                    note = note.replace(legacy, reference)
-            move.l10n_it_tu_iva_note = note
 
     @api.model
     def _l10n_it_tu_iva_start_date(self):
