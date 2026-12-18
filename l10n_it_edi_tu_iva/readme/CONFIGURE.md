@@ -39,12 +39,9 @@ document and on the invoice with the tax (a credit note follows the date of
 the document it corrects): the modules that print the tax in a legal report
 use it instead of the name of the tax.
 
-The citations of the notes of the Italian fiscal positions are translated too
-(`TU_IVA_NOTE_REFERENCES`), when the PDF is printed: a note edited by the user,
-or translated into a language whose wording this module does not ship, is
-printed as it is. The notes are translated data shipped by `l10n_it`, so they
-are not updated in the database and this part of the module is still needed
-after 2026.
+The notes of the fiscal positions, printed on the invoice, are not changed:
+the ones shipped by `l10n_it` (e.g. *Intra-Community*, *Split Payment*) cite
+the D.P.R. 633/1972, so update their text for the documents dated from 2027.
 
 **Italiano**
 
@@ -90,9 +87,7 @@ e sulla fattura con l'imposta (una nota di credito segue la data del documento
 che rettifica): i moduli che stampano l'imposta in un registro o in una
 liquidazione lo usano al posto del nome dell'imposta.
 
-Vengono tradotti anche i riferimenti delle note delle posizioni fiscali
-italiane (`TU_IVA_NOTE_REFERENCES`), al momento della stampa del PDF: una nota
-modificata dall'utente, o tradotta in una lingua di cui il modulo non fornisce
-la dicitura, viene stampata invariata. Le note sono dati tradotti forniti da
-`l10n_it`, quindi non vengono aggiornate nel database e questa parte del modulo
-serve ancora dopo il 2026.
+Le note delle posizioni fiscali, stampate in fattura, non vengono modificate:
+quelle fornite da `l10n_it` (ad es. *Intra-Community*, *Split Payment*)
+citano il D.P.R. 633/1972, quindi il loro testo va aggiornato per i documenti
+datati dal 2027.

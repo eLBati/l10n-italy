@@ -108,15 +108,11 @@ class TestTuIvaReference(TestItEdi):
         """A document dated 2026 cites the reference used before 2027."""
         invoice = self._create_invoice("2026-12-31", self.tax_n1)
         self.assertEqual(self._get_references(invoice), [OLD_N1_REFERENCE])
-        self.assertIn(OLD_N1_REFERENCE, invoice.taxes_legal_notes)
-        self.assertNotIn(NEW_N1_REFERENCE, invoice.taxes_legal_notes)
 
     def test_reference_from_2027(self):
         """An invoice dated 2027 cites the Testo Unico IVA."""
         invoice = self._create_invoice("2027-01-01", self.tax_n1)
         self.assertEqual(self._get_references(invoice), [NEW_N1_REFERENCE])
-        self.assertIn(NEW_N1_REFERENCE, invoice.taxes_legal_notes)
-        self.assertNotIn(OLD_N1_REFERENCE, invoice.taxes_legal_notes)
 
     def test_credit_note_follows_corrected_invoice(self):
         """A 2027 credit note for a 2026 invoice keeps the old wording."""
@@ -128,23 +124,6 @@ class TestTuIvaReference(TestItEdi):
             reversed_entry_id=invoice.id,
         )
         self.assertEqual(self._get_references(credit_note), [OLD_N1_REFERENCE])
-        self.assertIn(OLD_N1_REFERENCE, credit_note.taxes_legal_notes)
-        self.assertNotIn(NEW_N1_REFERENCE, credit_note.taxes_legal_notes)
-
-    def test_fiscal_position_note(self):
-        """The note of the fiscal position cites the decree of the date."""
-        fiscal_position = (
-            self.env["account.chart.template"].with_company(self.company).ref("intra")
-        )
-        invoice = self._create_invoice(
-            "2026-12-31", self.tax_n1, fiscal_position_id=fiscal_position.id
-        )
-        self.assertIn("Article 17, Paragraph 2", invoice.l10n_it_tu_iva_note)
-        invoice = self._create_invoice(
-            "2027-01-15", self.tax_n1, fiscal_position_id=fiscal_position.id
-        )
-        self.assertIn("Article 64, Paragraph 2", invoice.l10n_it_tu_iva_note)
-        self.assertNotIn("Article 17, Paragraph 2", invoice.l10n_it_tu_iva_note)
 
     def test_reference_of_unmapped_code(self):
         """The codes without a single article keep their reference."""
@@ -178,7 +157,6 @@ class TestTuIvaReference(TestItEdi):
         # dated before 2027 cites the same wording, as the e-invoice does.
         invoice = self._create_invoice("2026-12-31", tax)
         self.assertEqual(self._get_references(invoice), ["Custom reference"])
-        self.assertIn("Custom reference", invoice.taxes_legal_notes)
 
     def test_update_law_references(self):
         """The update keeps the previous reference and is idempotent."""

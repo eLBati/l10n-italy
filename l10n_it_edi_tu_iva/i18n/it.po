@@ -47,12 +47,6 @@ msgstr ""
 "viene utilizzato il campo standard."
 
 #. module: l10n_it_edi_tu_iva
-#: model:ir.model.fields,field_description:l10n_it_edi_tu_iva.field_account_bank_statement_line__l10n_it_tu_iva_note
-#: model:ir.model.fields,field_description:l10n_it_edi_tu_iva.field_account_move__l10n_it_tu_iva_note
-msgid "TU IVA note"
-msgstr "Nota TU IVA"
-
-#. module: l10n_it_edi_tu_iva
 #: model:ir.model,name:l10n_it_edi_tu_iva.model_account_tax
 msgid "Tax"
 msgstr "Imposta"
